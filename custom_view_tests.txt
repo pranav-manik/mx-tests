@@ -1,0 +1,145 @@
+Matrix class - populate data: 13276 microseconds
+2D data:
+Matrix class - Retrieving data: 4 microseconds
+
+Flattened Matrix class - populate data: 16910 microseconds
+
+Flattened data:
+Flattened Matrix class - retrieve data: 0 microseconds
+
+Testing speed of retrieving rows and columns:
+Matrix class - Retrieving rows: 6300 microseconds
+Matrix class - Retrieving columns: 15833 microseconds
+
+MatrixFlattened class - Retrieving rows: 6 microseconds
+MatrixFlattened class - Retrieving cols: 6 microseconds
+
+Matrix class - Matrix Multiplication: 66604 microseconds
+MatrixFlattened class - Matrix Multiplication: 58057 microseconds
+=== MatrixFlattened Vectorized Multiplication Tests ===
+
+Testing vectorized multiplication correctness with small matrices...
+Matrix A:
+1 2 3 
+4 5 6 
+7 8 9 
+
+Matrix B:
+2 4 6 
+4 6 8 
+6 8 10 
+
+Original result:
+28 40 52 
+64 94 124 
+100 148 196 
+
+Vectorized result:
+28 40 52 
+64 94 124 
+100 148 196 
+✓ Small matrix test passed!
+--------------------------------------------------
+Testing MatrixFlattened multiplication methods on 200x200 matrices...
+
+Original multiplication: 55349 microseconds
+Vectorized multiplication: 5732 microseconds
+Speedup: 9.65614x
+
+Verifying correctness...
+✓ All results match! Maximum difference: 0
+
+--------------------------------------------------
+Testing vectorized multiplication with different matrix sizes...
+
+Matrix size: 50x50
+  Original: 0ms, Vectorized: 0ms, Speedup: 0x
+  Correctness: ✓
+
+Matrix size: 100x100
+  Original: 7ms, Vectorized: 0ms, Speedup: 0x
+  Correctness: ✓
+
+Matrix size: 200x200
+  Original: 55ms, Vectorized: 5ms, Speedup: 11x
+  Correctness: ✓
+
+Matrix size: 300x300
+  Original: 185ms, Vectorized: 19ms, Speedup: 9.73684x
+  Correctness: ✓
+
+Matrix size: 500x500
+  Original: 899ms, Vectorized: 118ms, Speedup: 7.61864x
+  Correctness: ✓
+
+=== All tests completed ===
+=== MatrixFlattened Direct Access Multiplication Tests ===
+
+Testing direct access multiplication correctness with small matrices...
+Matrix A (2x3):
+  1   2   3 
+  4   5   6 
+
+Matrix B (3x2):
+  7   8 
+  9  10 
+ 11  12 
+
+Expected result (2x2): [58, 64; 139, 154]
+
+Original multiplication result:
+    58     64 
+   139    154 
+
+Direct access multiplication result:
+    58     64 
+   139    154 
+
+Correctness check:
+  Original vs Expected: ✓
+  Direct vs Expected:   ✓
+------------------------------------------------------------
+Testing MatrixFlattened multiplication methods on 250x250 matrices...
+
+Original multiplication:       115387 microseconds
+Vectorized multiplication:      11672 microseconds
+Direct access multiplication:   22015 microseconds
+Parallelized multiplication:     3614 microseconds
+
+Performance Analysis:
+  Vectorized vs Original:     9.89x speedup
+  Original vs Direct:         5.24x speedup
+  Direct vs Vectorized:       1.89x speedup
+  Direct vs Parallelized:     6.09x speedup
+  Vectorized vs Parallelized: 3.23x speedup
+
+Verifying correctness...
+  Vectorized vs Original: ✓ (max diff: 0.00e+00)
+  Direct vs Original:     ✓ (max diff: 0.00e+00)
+
+------------------------------------------------------------
+Testing direct access with non-square matrices...
+
+Testing 50x75 * 75x60 matrices
+  Original:   1689μs, Direct:    371μs, Speedup: 4.55x, Correct: ✓
+Testing 100x25 * 25x80 matrices
+  Original:   1594μs, Direct:    302μs, Speedup: 5.28x, Correct: ✓
+Testing 30x120 * 120x45 matrices
+  Original:   1190μs, Direct:    238μs, Speedup: 5.00x, Correct: ✓
+Testing 75x40 * 40x90 matrices
+  Original:   2120μs, Direct:    428μs, Speedup: 4.95x, Correct: ✓
+
+------------------------------------------------------------
+Testing direct access performance scaling...
+
+  Size  Original(ms)  Direct(ms)   Speedup   Correct
+----------------------------------------------------
+    50           0           0      0.00         ✓
+   100           7           1      7.00         ✓
+   200          59          11      5.36         ✓
+   300         191          35      5.46         ✓
+   400         470          84      5.60         ✓
+   500         960         171      5.61         ✓
+
+------------------------------------------------------------
+=== All direct access tests completed ===

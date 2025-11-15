@@ -1,0 +1,39 @@
+________________________________________________________________________________________________________________
+3x4 Matrix
+
+Matrix class - populate data: 12 microseconds
+2D data:
+0 1 2 3 
+4 5 6 7 
+8 9 10 11 
+Matrix class - Retrieving data: 131 microseconds
+
+Flattened Matrix class - populate data: 2 microseconds
+
+Flattened data:
+0 1 2 3 4 5 6 7 8 9 10 11 
+Flattened Matrix class - retrieve data: 78 microseconds
+
+Testing speed of retrieving rows and columns:
+Matrix class - Retrieving rows: 4 microseconds
+Matrix class - Retrieving columns: 4 microseconds
+
+MatrixFlattened class - Retrieving rows: 2 microseconds
+MatrixFlattened class - Retrieving cols: 2 microseconds
+________________________________________________________________________________________________________________
+1000x1024 Matrix
+Matrix class - populate data: 17297 microseconds
+2D data:
+Matrix class - Retrieving data: 4537 microseconds
+
+Flattened Matrix class - populate data: 18574 microseconds
+
+Flattened data:
+Flattened Matrix class - retrieve data: 4509 microseconds
+
+Testing speed of retrieving rows and columns:
+Matrix class - Retrieving rows: 6881 microseconds
+Matrix class - Retrieving columns: 16330 microseconds
+
+MatrixFlattened class - Retrieving rows: 5 microseconds
+MatrixFlattened class - Retrieving cols: 5 microseconds
